@@ -9,6 +9,7 @@ on:
       - "tools/fixes.py"
       - "tools/fixes.pin"
       - "tools/fixes.config.json"
+      - "docs/FIX-FORMAT.md"
       - ".github/workflows/fixes-pin.yml"
   push:
     branches: [main]
@@ -16,6 +17,7 @@ on:
       - "tools/fixes.py"
       - "tools/fixes.pin"
       - "tools/fixes.config.json"
+      - "docs/FIX-FORMAT.md"
 
 permissions:
   contents: read
