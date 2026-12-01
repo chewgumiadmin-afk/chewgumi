@@ -1,0 +1,28 @@
+# 「고칠 것」 읽는 도구(tools/fixes.py)가 QA-tool 원본과 같은지 — 손으로 고쳐 갈라지는 것을 막습니다
+# (메디노트 #236 MN-236-2 · 네트워크를 쓰지 않고 몇 초면 끝납니다)
+
+name: fixes.py 원본 확인
+
+on:
+  pull_request:
+    paths:
+      - "tools/fixes.py"
+      - "tools/fixes.pin"
+      - "tools/fixes.config.json"
+      - ".github/workflows/fixes-pin.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/fixes.py"
+      - "tools/fixes.pin"
+      - "tools/fixes.config.json"
+
+permissions:
+  contents: read
+
+jobs:
+  pin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/fixes.py --pin-check
