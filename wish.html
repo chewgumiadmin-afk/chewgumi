@@ -278,7 +278,7 @@ function shell(inner){ document.getElementById('body').innerHTML = '<div class="
 
 function load(){
   if (!sbToken) {
-    shell('<div class="empty"><div class="e-t">로그인이 필요합니다</div>' +
+    shell('<div class="empty" role="status"><div class="e-t">로그인이 필요합니다</div>' +
       '<div>관심상품은 회원 계정에 저장되어<br>어느 기기에서나 확인하실 수 있어요.</div>' +
       '<a href="join.html">로그인 · 회원가입</a></div>');
     return;
@@ -289,7 +289,7 @@ function load(){
     .then(rows => {
       const list = rows.map(r => r.product_no).filter(n => P[n]);
       if (!list.length) {
-        shell('<div class="empty"><div class="e-t">관심상품이 없습니다</div>' +
+        shell('<div class="empty" role="status"><div class="e-t">관심상품이 없습니다</div>' +
           '<div>상품 페이지의 ♡ 버튼으로 담아보세요.</div>' +
           '<a href="index.html#all">상품 보러 가기</a></div>');
         return;
@@ -303,7 +303,7 @@ function load(){
     })
     .catch(err => {
       if (err === 401) { sbToken = null; try{localStorage.removeItem('cg_sb');}catch(e){} load(); return; }
-      shell('<div class="empty">불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>');
+      shell('<div class="empty" role="alert">불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>');
     });
 }
 function rm(n){
