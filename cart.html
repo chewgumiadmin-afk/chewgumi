@@ -160,6 +160,7 @@ input[type=checkbox]:checked::after{content:"";position:absolute;left:6.5px;top:
 <link rel="stylesheet" href="assets/popup.css">
 <link rel="stylesheet" href="assets/navauth.css">
 <script src="assets/tok.js"></script>
+<script src="assets/focus.js"></script>
 <script src="assets/navauth.js" defer></script>
 <link rel="stylesheet" href="assets/qa-tool.css">
 <script src="assets/qa-tool.js" defer></script>
@@ -192,7 +193,7 @@ input[type=checkbox]:checked::after{content:"";position:absolute;left:6.5px;top:
 </div>
 
 <div class="cg-dim" id="cgDim" onclick="if(event.target===this)cgClose()">
-  <div class="cg-box" role="dialog" aria-live="polite">
+  <div class="cg-box" role="dialog" aria-modal="true" aria-labelledby="cgT" aria-live="polite">
     <div class="cg-ico" id="cgIco">✓</div>
     <div class="cg-t" id="cgT"></div>
     <div class="cg-s" id="cgS"></div>
@@ -210,7 +211,14 @@ input[type=checkbox]:checked::after{content:"";position:absolute;left:6.5px;top:
 
 <script>
 /* 글래스 팝업 */
-function cgClose(){ document.getElementById('cgDim').classList.remove('on'); }
+function cgClose(){
+  var d = document.getElementById('cgDim'), was = d.classList.contains('on');
+  d.classList.remove('on');
+  if (window.cgFocus && was) cgFocus.close(d.querySelector('.cg-box'));
+}
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && document.getElementById('cgDim').classList.contains('on')) cgClose();
+});
 function cgModal(o){
   o = o || {};
   document.getElementById('cgIco').textContent = o.icon || '✓';
@@ -226,7 +234,9 @@ function cgModal(o){
   document.querySelectorAll('#cgA button').forEach(function(b){
     b.onclick = function(){ var a = acts[+b.dataset.i]; cgClose(); if (a && typeof a.fn === 'function') a.fn(); };
   });
-  document.getElementById('cgDim').classList.add('on');
+  var d = document.getElementById('cgDim');
+  d.classList.add('on');
+  if (window.cgFocus) cgFocus.open(d.querySelector('.cg-box'));
 }
 
 const CDN='assets/logo-rainbow.png';
