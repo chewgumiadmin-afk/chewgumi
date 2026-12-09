@@ -1533,7 +1533,7 @@ ChannelIO('boot', { pluginKey: '여기에_플러그인_키' });
 
 <!-- 상품 상세 페이지 레이어 -->
 <div class="detail-dim hide" id="detail" onclick="if(event.target===this)closeDetail()">
-  <div class="detail" role="dialog" aria-label="상품 상세">
+  <div class="detail" role="dialog" aria-modal="true" aria-label="상품 상세">
     <div class="d-img"><img referrerpolicy="no-referrer" id="dImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="상품 이미지"></div>
     <div class="d-info">
       <button class="d-x" onclick="closeDetail()" aria-label="닫기">✕</button>
@@ -1979,10 +1979,16 @@ function openDetail(card){
   applyOpt();
   document.getElementById('dDesc').textContent = (cgLang === 'en' && card.dataset.descEn) ? card.dataset.descEn : card.dataset.desc;
   dPrice = Number(sale.replace(/[^0-9]/g,'')); dQty = 1; renderQty();
-  document.getElementById('detail').classList.remove('hide');
+  var _dt = document.getElementById('detail'), _was = !_dt.classList.contains('hide');
+  _dt.classList.remove('hide');
   document.body.style.overflow = 'hidden';
+  if (window.cgFocus && !_was) cgFocus.open(_dt.querySelector('.detail'), { from: card });
 }
-function closeDetail(){ document.getElementById('detail').classList.add('hide'); document.body.style.overflow=''; }
+function closeDetail(){
+  var _dt = document.getElementById('detail'), _was = !_dt.classList.contains('hide');
+  _dt.classList.add('hide'); document.body.style.overflow='';
+  if (window.cgFocus && _was) cgFocus.close(_dt.querySelector('.detail'));
+}
 function chgQty(d){ dQty = Math.max(1, dQty + d); renderQty(); }
 function renderQty(){ document.getElementById('dQty').textContent = dQty; document.getElementById('dTotal').textContent = won(dPrice * dQty); }
 
