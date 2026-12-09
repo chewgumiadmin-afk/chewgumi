@@ -1622,7 +1622,7 @@ ChannelIO('boot', { pluginKey: '여기에_플러그인_키' });
 
 <!-- 글래스 장바구니 -->
 <div class="cart-dim" id="cartDim" onclick="closeCart()"></div>
-<aside class="cartp" id="cartP" aria-label="장바구니">
+<aside class="cartp" id="cartP" role="dialog" aria-modal="true" aria-label="장바구니">
   <button class="c-x" onclick="closeCart()" aria-label="닫기">✕</button>
   <h2>Cart</h2>
   <div class="c-list" id="cList"><div class="c-empty">장바구니가 비어 있습니다</div></div>
@@ -2468,8 +2468,8 @@ function cgImgByName(nm){
 let CART = [];
 try { CART = JSON.parse(localStorage.getItem('cg_cart') || '[]'); } catch(e){ CART = []; }
 function saveCart(){ try { localStorage.setItem('cg_cart', JSON.stringify(CART)); } catch(e){} }
-function openCart(){ renderCart(); document.getElementById('cartP').classList.add('open'); document.getElementById('cartDim').classList.add('open'); if(window.cgLockScroll)cgLockScroll(true); else document.body.style.overflow='hidden'; }
-function closeCart(){ document.getElementById('cartP').classList.remove('open'); document.getElementById('cartDim').classList.remove('open'); if(window.cgLockScroll)cgLockScroll(false); else document.body.style.overflow=''; }
+function openCart(){ renderCart(); var _cp=document.getElementById('cartP'), _was=_cp.classList.contains('open'); document.getElementById('cartP').classList.add('open'); if(window.cgFocus&&!_was)cgFocus.open(_cp); document.getElementById('cartDim').classList.add('open'); if(window.cgLockScroll)cgLockScroll(true); else document.body.style.overflow='hidden'; }
+function closeCart(){ var _cp=document.getElementById('cartP'), _was=_cp.classList.contains('open'); _cp.classList.remove('open'); if(window.cgFocus&&_was)cgFocus.close(_cp); document.getElementById('cartDim').classList.remove('open'); if(window.cgLockScroll)cgLockScroll(false); else document.body.style.overflow=''; }
 function addToCart(){
   if (!window._curCard) return;
   const card = window._curCard;
