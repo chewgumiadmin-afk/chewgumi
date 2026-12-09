@@ -1581,7 +1581,7 @@ ChannelIO('boot', { pluginKey: '여기에_플러그인_키' });
 
 <!-- 대형 게시판 레이어 -->
 <div class="bl-dim hide" id="boardLayer" onclick="if(event.target===this)closeBoardLayer()">
-  <div class="bl" role="dialog" aria-label="커뮤니티 게시판">
+  <div class="bl" role="dialog" aria-modal="true" aria-label="커뮤니티 게시판">
     <button class="bl-x" onclick="closeBoardLayer()" aria-label="닫기">✕</button>
     <div class="bl-tabs">
       <button data-b="notice" onclick="renderBoard('notice')">공지사항<small>NOTICE</small></button>
@@ -2325,12 +2325,16 @@ function goBoard(ev,key){
 }
 function openBoardLayer(key){
   renderBoard(key);
-  document.getElementById('boardLayer').classList.remove('hide');
+  var _bl=document.getElementById('boardLayer'), _was=!_bl.classList.contains('hide');
+  _bl.classList.remove('hide');
   document.body.style.overflow = 'hidden';
+  if(window.cgFocus&&!_was)cgFocus.open(_bl.querySelector('.bl'));
 }
 function closeBoardLayer(){
-  document.getElementById('boardLayer').classList.add('hide');
+  var _bl=document.getElementById('boardLayer'), _was=!_bl.classList.contains('hide');
+  _bl.classList.add('hide');
   document.body.style.overflow = '';
+  if(window.cgFocus&&_was)cgFocus.close(_bl.querySelector('.bl'));
 }
 
 /* 사용자 사용 영상 목록 — assets/videos/ 에 올린 파일명만 적으면 됩니다.
