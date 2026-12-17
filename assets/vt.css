@@ -1,0 +1,6 @@
+/* 문서 사이 뷰 전환 — 페이지를 옮길 때 흰 화면 번쩍임을 크로스페이드로 덮습니다 (대표님 결정 2026-12-09 · 이슈 #208)
+   · 이동하는 두 페이지가 모두 이 파일을 실어야 전환이 걸립니다. 지원하지 않는 브라우저는 규칙을 무시해 지금과 똑같이 동작합니다
+   · 결제 길목(checkout.html · pay-return.html)·로그인 길목·관리자 화면에는 싣지 않습니다 (CLAUDE.md §2)
+   · 동작 줄이기를 켠 손님에게는 전환을 끕니다 */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
