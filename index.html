@@ -13894,6 +13894,35 @@ window.cgClearCart = function(){
 .nl-sub, .nl-more, .sec-more, .p-origin, .tagline, .comm-list .d, .c-empty, .c-note, .pay-badges span,
 .c-clear, .cg-pwa .t span{ color:#555 !important }
 .ft-copy span{ opacity:1 !important; color:#767676 !important }
+
+/* ══ 첫 화면 QA 둘째 묶음 — 실제 배포(shop.chewgumi.com)에서 눌러 보고 남은 것 ══
+   첫 묶음은 저장소 사본으로 쟀습니다. 실제 주소를 390·1366 에서 재 보니 두 군데가 남았습니다.
+   나머지(LOGIN·JOIN US·KR·메뉴 닫기 등)는 stable.css 의 ::after 로 이미 44px 이었습니다 —
+   요소 상자만 재면 작아 보이지만 눌리는 면은 44px 입니다. 확인하고 건드리지 않았습니다. */
+
+/* 1. PC 배너 점 — 점은 9px 인데 간격이 8px 이라, 44px 누름 면이 서로 겹쳐
+   가운데 점을 눌러도 옆 점이 눌렸습니다. 폰(≤900px)에서 쓰는 방법을 그대로 PC 에도.
+   보이는 모양은 그대로입니다 — 점 9px · 켜진 점 28px 을 ::before 로 그리고,
+   간격을 0 으로 좁혀 44px 상자가 겹치지 않게 합니다. bottom 18 → 0 은
+   상자가 9px 에서 44px 로 커진 만큼((44−9)/2 ≈ 17.5px) 되돌리는 값입니다. */
+@media (min-width:901px){
+  .cgb-dots{ gap:0 !important; bottom:0 !important }
+  .cgb-dot, .cgb-dot.on{ position:relative; width:44px !important; height:44px !important;
+    background:none !important; box-shadow:none !important }
+  .cgb-dot::before{ content:""; position:absolute; left:50%; top:50%;
+    width:9px; height:9px; border-radius:99px; transform:translate(-50%,-50%);
+    background:rgba(255,255,255,.62); box-shadow:0 1px 4px rgba(0,0,0,.2);
+    transition:width .3s, background .25s }
+  .cgb-dot:hover::before{ background:rgba(255,255,255,.9) }
+  .cgb-dot.on::before{ width:28px; background:#D82558 }
+}
+
+/* 4. 후기 카드 태그 — 첫 묶음의 글자 목록에서 빠져 10.5px 로 남아 있었고,
+   옅은 분홍 바탕 위 분홍 글자라 대비가 모자랐습니다.
+   명암비(WCAG 상대휘도): #D82558 on #fbebf0 = 4.21 (AA 4.5 미달)
+                        → #555     on #fbebf0 = 6.47 (통과)
+   바탕(옅은 분홍)과 글자 크기 12px 는 첫 묶음이 정한 바닥값과 같습니다. */
+.rev-card .tag{ font-size:12px !important; color:#555 !important }
 </style>
 </body>
 </html>
