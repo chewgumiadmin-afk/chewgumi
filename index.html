@@ -1382,7 +1382,7 @@ ChannelIO('boot', { pluginKey: '여기에_플러그인_키' });
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>
               </svg><span id="ufLikeN">0</span></button>
-            <a id="ufLink" href="#" target="_blank" rel="noopener" style="display:none">원문 보기 →</a>
+            <a id="ufLink" target="_blank" rel="noopener" style="display:none">원문 보기 →</a>
           </div>
         </div>
       </div>
@@ -1536,7 +1536,7 @@ ChannelIO('boot', { pluginKey: '여기에_플러그인_키' });
   <div class="detail" role="dialog" aria-modal="true" aria-label="상품 상세">
     <div class="d-img"><img referrerpolicy="no-referrer" id="dImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="상품 이미지"></div>
     <div class="d-info">
-      <button class="d-x" onclick="closeDetail()" aria-label="닫기">✕</button>
+      <button class="d-x" onclick="closeDetail()" aria-label="상품 상세 닫기">✕</button>
       <div class="d-line" id="dLine"></div>
       <div class="d-name" id="dName"></div>
       <div class="d-price"><span class="p-origin" id="dOrigin"></span><span class="p-sale" id="dSale" style="font-size:18px"></span><span id="dUsd" style="font-size:12px;color:var(--gray);margin-left:8px;"></span></div>
@@ -1551,7 +1551,7 @@ ChannelIO('boot', { pluginKey: '여기에_플러그인_키' });
         <a class="d-cart" href="#" onclick="addToCart();return false;">ADD TO CART</a>
         
         </div>
-        <a class="d-ss" id="dSS" href="#" target="_blank" rel="noopener"><span class="npay">N Pay</span> 스마트스토어에서 구매</a>
+        <a class="d-ss hide" id="dSS" target="_blank" rel="noopener"><span class="npay">N Pay</span> 스마트스토어에서 구매</a>
         <div class="d-tabs" id="dTabs" role="tablist">
           <button class="dt on" data-t="detail" role="tab">상세정보</button>
           <button class="dt" data-t="review" role="tab">리뷰 <em id="dtRevN">0</em></button>
@@ -1568,7 +1568,7 @@ ChannelIO('boot', { pluginKey: '여기에_플러그인_키' });
           <div class="d-rev-list" id="dRevList"></div>
           <a class="d-rev-more" href="review.html">후기 전체 보기 →</a>
         </div>
-        <a class="d-npay" id="dNpay" href="#" target="_blank" rel="noopener">N Pay 스마트스토어에서 구매</a>
+        <a class="d-npay" id="dNpay" target="_blank" rel="noopener">N Pay 스마트스토어에서 구매</a>
         <div class="d-notice">
           <b>배송</b> 평일 14시 이전 결제 시 당일 출고<br>
           <b>교환·반품</b> 미개봉 상태에 한해 수령 후 7일 이내<br>
@@ -1582,7 +1582,7 @@ ChannelIO('boot', { pluginKey: '여기에_플러그인_키' });
 <!-- 대형 게시판 레이어 -->
 <div class="bl-dim hide" id="boardLayer" onclick="if(event.target===this)closeBoardLayer()">
   <div class="bl" role="dialog" aria-modal="true" aria-label="커뮤니티 게시판">
-    <button class="bl-x" onclick="closeBoardLayer()" aria-label="닫기">✕</button>
+    <button class="bl-x" onclick="closeBoardLayer()" aria-label="게시판 닫기">✕</button>
     <div class="bl-tabs">
       <button data-b="notice" onclick="renderBoard('notice')">공지사항<small>NOTICE</small></button>
       <button data-b="review" onclick="renderBoard('review')">사용후기<small>REVIEW</small></button>
@@ -1623,7 +1623,7 @@ ChannelIO('boot', { pluginKey: '여기에_플러그인_키' });
 <!-- 글래스 장바구니 -->
 <div class="cart-dim" id="cartDim" onclick="closeCart()"></div>
 <aside class="cartp" id="cartP" role="dialog" aria-modal="true" aria-label="장바구니">
-  <button class="c-x" onclick="closeCart()" aria-label="닫기">✕</button>
+  <button class="c-x" onclick="closeCart()" aria-label="장바구니 닫기">✕</button>
   <h2>Cart</h2>
   <div class="c-list" id="cList"><div class="c-empty">장바구니가 비어 있습니다</div></div>
   <div class="c-foot">
@@ -13855,5 +13855,45 @@ window.cgClearCart = function(){
 
 <!-- 공용 언어 전환 (cgI18nShared) -->
 <script src="assets/i18n.js" defer></script>
+<style id="qa-fix-1225">
+/* ═══ QA 점검 반영 (2026-12-25) — 작은 터치 · 잘림 · 작은 글씨 · 흐린 글자 ═══
+   색은 이미 있는 값(#555 · #767676)만, 크기는 터치 44px · 글자 12px(폰)/11px(PC) 바닥만 맞춥니다.
+   명암비(WCAG 상대휘도, 흰 바탕): #797979 4.35 → #555 7.46 · #9a9aa2 2.79 → #555 7.46 · #767676(옅은 바탕 위) 3.78 → #555 */
+
+/* 1·3. 머리말 — 메뉴 단추 · 언어 단추 · JOIN US 가 서로 잘리거나 덮이지 않게 */
+@media (max-width:900px){ .burger{ min-width:44px; min-height:44px; padding:0 !important; display:flex; align-items:center; justify-content:center; overflow:visible } }
+.head-top .util a, .head-top .util button{ flex:none !important; white-space:nowrap !important; overflow:visible !important }
+/* PC — 글자 단추 둘레의 44px 눌림 보조 면(assets/stable.css)이 옆 JOIN US 를 덮어 가로로 잘려 보이던 것: PC 에서는 자기 폭까지만 */
+@media (min-width:901px){ header .head-top .util a::after, #langBtn::after{ width:100% !important } }
+
+@media (max-width:900px){
+  /* 1. 작은 단추 — 눌리는 면적 44px */
+  .d-auth a{ min-width:44px; min-height:44px; display:inline-flex !important; align-items:center; justify-content:center }
+  .cgb-dots{ gap:0 !important; bottom:0 !important }
+  .cgb-dot, .cgb-dot.on{ position:relative; width:44px !important; height:44px !important; background:none !important; box-shadow:none !important }
+  .cgb-dot::before{ content:""; position:absolute; left:50%; top:50%; width:8px; height:8px; border-radius:99px; transform:translate(-50%,-50%);
+    background:rgba(255,255,255,.62); box-shadow:0 1px 4px rgba(0,0,0,.2); transition:width .3s, background .25s }
+  .cgb-dot.on::before{ width:22px; background:#D82558 }
+  .c-clear{ min-height:44px !important }
+}
+.cg-pwa .go{ min-height:44px }
+.cg-pwa .cl{ min-width:44px; min-height:44px }
+
+/* 4. 작은 글씨 — 폰 12px · PC 11px 바닥 */
+.cart-n, .nl-badge, .sc-eb, .uf-card .lk, .uf-card .ov span, .tri-soon, .bb-eb, .bb-txt .en,
+.ft-grid span.kr, .ft-copy span, .pay-badges span{ font-size:11px !important }
+@media (max-width:900px){
+  .head-top .util .cart, .d-auth a, .prd-badge, .tagline, .sec-more, .comm-list .d, .comm-more, .store-reviews > div,
+  .sc-eb, .rev-head .eb, .uf-head .eb, .uf-card .lk, .uf-card .ov b, .uf-card .ov span, .tri-tag, .tri-soon,
+  .bb-eb, .bb-txt .en, .ft-title, .ft-grid div, .ft-grid span.kr, .cs-hr, .ft-copy span, .pay-badges span, .m-nav a,
+  .nl-badge, .cart-n{ font-size:12px !important }
+  .head-top .util .cart, .head-top #langBtn{ font-size:12px !important }
+}
+
+/* 4. 흐린 글자 — 옅은 회색 글자를 #555 로 */
+.nl-sub, .nl-more, .sec-more, .p-origin, .tagline, .comm-list .d, .c-empty, .c-note, .pay-badges span,
+.c-clear, .cg-pwa .t span{ color:#555 !important }
+.ft-copy span{ opacity:1 !important; color:#767676 !important }
+</style>
 </body>
 </html>
