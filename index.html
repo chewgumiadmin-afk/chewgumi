@@ -1601,7 +1601,7 @@ ChannelIO('boot', { pluginKey: '여기에_플러그인_키' });
         <input id="wPw" name="password" type="password" placeholder="비밀번호 (8자 이상)" autocomplete="current-password" aria-label="비밀번호" style="width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.75);margin-bottom:10px;font-size:13px;">
         <div style="display:flex;gap:8px;">
           <button type="submit" style="flex:1;padding:11px 0;border:0;border-radius:999px;font-weight:700;color:#fff;background:linear-gradient(135deg,#E95073,#D82558);cursor:pointer;">로그인</button>
-          <button type="button" onclick="location.href='join.html'" style="flex:1;padding:11px 0;border-radius:999px;font-weight:700;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);cursor:pointer;">회원가입</button>
+          <button type="button" onclick="goJoin()" style="flex:1;padding:11px 0;border-radius:999px;font-weight:700;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);cursor:pointer;">회원가입</button>
         </div>
         </form>
       </div>
@@ -2255,6 +2255,16 @@ function sbMsg(t){ document.getElementById('wMsg').textContent = t; }
    창구에 따라 달랐습니다. 이제 단추가 join.html 로 보냅니다.
    다시 넣지 마세요. 여기서 가입을 받으려면 동의부터 받아야 하고,
    동의 기록 저장은 회원 데이터 저장 형식(CLAUDE.md §2)이라 확인이 필요합니다. */
+
+/* 가입 화면으로 — 치던 이메일을 같이 넘깁니다 (두 번 치지 않도록).
+   주소는 'join.html' 로 고정이고, 이메일은 모양을 확인한 뒤
+   encodeURIComponent 로 감싸 붙입니다. 모양이 아니거나 비었으면 안 붙입니다. */
+function goJoin(){
+  var el = document.getElementById('wEmail');
+  var e  = el ? (el.value || '').trim() : '';
+  var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length <= 254;
+  location.href = 'join.html' + (ok ? '?email=' + encodeURIComponent(e) : '');
+}
 function sbLogin(){
   const email = document.getElementById('wEmail').value.trim(), pw = document.getElementById('wPw').value;
   if (!email || !pw) return sbMsg('이메일과 비밀번호를 입력해 주세요.');
