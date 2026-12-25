@@ -1601,7 +1601,7 @@ ChannelIO('boot', { pluginKey: '여기에_플러그인_키' });
         <input id="wPw" name="password" type="password" placeholder="비밀번호 (8자 이상)" autocomplete="current-password" aria-label="비밀번호" style="width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.75);margin-bottom:10px;font-size:13px;">
         <div style="display:flex;gap:8px;">
           <button type="submit" style="flex:1;padding:11px 0;border:0;border-radius:999px;font-weight:700;color:#fff;background:linear-gradient(135deg,#E95073,#D82558);cursor:pointer;">로그인</button>
-          <button type="button" onclick="sbSignup()" style="flex:1;padding:11px 0;border-radius:999px;font-weight:700;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);cursor:pointer;">회원가입</button>
+          <button type="button" onclick="location.href='join.html'" style="flex:1;padding:11px 0;border-radius:999px;font-weight:700;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);cursor:pointer;">회원가입</button>
         </div>
         </form>
       </div>
@@ -2249,20 +2249,12 @@ function sbSyncWriteUI(){
   document.getElementById('wUser').textContent = sbUser ? '· ' + sbUser : '';
 }
 function sbMsg(t){ document.getElementById('wMsg').textContent = t; }
-function sbSignup(){
-  const email = document.getElementById('wEmail').value.trim(), pw = document.getElementById('wPw').value;
-  if (!email) return sbMsg('이메일을 입력해 주세요.');
-  var pwR = window.cgPw ? cgPw.check(pw, email) : { ok: pw.length >= 8, msg:'비밀번호를 8자 이상 입력해 주세요.' };
-  if (!pwR.ok) return sbMsg(pwR.msg);
-  fetch(SB_URL + '/auth/v1/signup', { method:'POST', headers:{ apikey: SB_KEY, 'Content-Type':'application/json' },
-    body: JSON.stringify({ email, password: pw }) })
-    .then(r => r.json())
-    .then(d => {
-      if (d.access_token) { window._sbAuth = d; sbSetSession(d.access_token, email); sbMsg('가입 완료! 이제 글을 쓸 수 있습니다.'); }
-      else if (d.id || (d.user && d.user.id)) sbMsg('가입 확인 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인해 주세요.');
-      else sbMsg(d.msg || d.error_description || '가입에 실패했습니다. 이미 가입된 이메일일 수 있어요.');
-    }).catch(() => sbMsg('네트워크 오류가 발생했습니다.'));
-}
+/* sbSignup() 은 뺐습니다 (2026-12-25 · 대표님 결정 · #225 의 5번)
+   여기 있던 「회원가입」은 약관·개인정보 동의를 받지 않고 Supabase 가입을
+   바로 만들었습니다. join.html 은 필수 동의 3개를 받습니다 — 같은 가입인데
+   창구에 따라 달랐습니다. 이제 단추가 join.html 로 보냅니다.
+   다시 넣지 마세요. 여기서 가입을 받으려면 동의부터 받아야 하고,
+   동의 기록 저장은 회원 데이터 저장 형식(CLAUDE.md §2)이라 확인이 필요합니다. */
 function sbLogin(){
   const email = document.getElementById('wEmail').value.trim(), pw = document.getElementById('wPw').value;
   if (!email || !pw) return sbMsg('이메일과 비밀번호를 입력해 주세요.');
