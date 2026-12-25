@@ -695,6 +695,25 @@ function finish(email,needVerify,profileFailed){
   }
   check();
 })();
+
+/* 첫 화면 「회원가입」에서 넘어온 이메일을 채웁니다 (#227 이어서)
+   손님이 index.html 에서 이미 친 이메일을 여기서 또 치지 않게 합니다.
+   채워 넣기만 합니다 — 「인증 메일 받기」는 누르지 않습니다.
+   메일 발송은 손님에게 나가는 일이라 반드시 손님이 직접 눌러야 합니다
+   (CLAUDE.md 2절). 이 화면이 계정을 미리 만드는 것도 그 단추 뒤입니다. */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search).get('email');
+    if(!q) return;
+    q = q.trim().slice(0, 254);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q)) return;  /* 이메일 모양이 아니면 무시 */
+    var el = $('email');
+    if(!el || el.value.trim()) return;                    /* 이미 채워져 있으면 그대로 */
+    el.value = q;
+    onEmailInput();                                       /* 손으로 친 것과 같은 상태로 */
+  }catch(e){}
+})();
+
 check();
 </script>
 <!-- 챗봇 상담 — 공용 (assets/bot.css + assets/bot.js) -->
