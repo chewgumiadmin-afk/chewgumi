@@ -25,7 +25,7 @@
       '<div class="t"><b>홈 화면에 추가</b>' +
       '<span>앱처럼 빠르게 열 수 있어요</span></div>' +
       '<button class="go" id="cgPwaGo">추가</button>' +
-      '<button class="cl" id="cgPwaNo" aria-label="닫기">&times;</button>';
+      '<button class="cl" id="cgPwaNo" aria-label="홈 화면 추가 안내 닫기">&times;</button>';
     document.body.appendChild(d);
     requestAnimationFrame(function () { d.classList.add('on'); });
 
