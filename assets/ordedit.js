@@ -79,7 +79,7 @@
     }
     if (window.daum && daum.Postcode) { go(); return; }
     var s = document.createElement('script');
-    s.src = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+    s.src = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
     s.onload = go;
     s.onerror = function () { alert('주소 찾기를 열지 못했습니다.'); };
     document.head.appendChild(s);
