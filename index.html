@@ -477,6 +477,7 @@ footer { background:linear-gradient(180deg, var(--alt), #ECECF1); padding:56px 0
 .ft-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:34px; }
 @media (max-width:800px){ .ft-grid{grid-template-columns:1fr} }
 .ft-title { font-weight:700; letter-spacing:3px; color:var(--ink); margin-bottom:8px; }
+.ft-title ~ a[target="_blank"]{display:inline-block;min-height:24px;line-height:24px} /* 누르는 높이 24px 이상 */
 .ft-links { display:flex; gap:10px; margin-top:26px; flex-wrap:wrap; justify-content:center; }
 .ft-links a { display:inline-block; padding:9px 20px; border-radius:999px; font-size:10.5px; letter-spacing:1.5px; font-weight:600; color:var(--ink);
   background:rgba(255,255,255,.6); backdrop-filter:blur(12px) saturate(120%); -webkit-backdrop-filter:blur(12px) saturate(120%);
@@ -2122,6 +2123,7 @@ function toggleDrawer(open){
   var dr = document.getElementById('drawer');
   var was = dr.classList.contains('open');
   dr.classList.toggle('open', open);
+  dr.inert = !open;   /* 닫힌 서랍 안으로 Tab 이 들어가지 않게 합니다 */
   document.getElementById('drawerDim').classList.toggle('open', open);
   if (window.cgLockScroll) cgLockScroll(open);
   else document.body.style.overflow = open ? 'hidden' : '';
@@ -2480,8 +2482,10 @@ function cgImgByName(nm){
 let CART = [];
 try { CART = JSON.parse(localStorage.getItem('cg_cart') || '[]'); } catch(e){ CART = []; }
 function saveCart(){ try { localStorage.setItem('cg_cart', JSON.stringify(CART)); } catch(e){} }
-function openCart(){ renderCart(); var _cp=document.getElementById('cartP'), _was=_cp.classList.contains('open'); document.getElementById('cartP').classList.add('open'); if(window.cgFocus&&!_was)cgFocus.open(_cp); document.getElementById('cartDim').classList.add('open'); if(window.cgLockScroll)cgLockScroll(true); else document.body.style.overflow='hidden'; }
-function closeCart(){ var _cp=document.getElementById('cartP'), _was=_cp.classList.contains('open'); _cp.classList.remove('open'); if(window.cgFocus&&_was)cgFocus.close(_cp); document.getElementById('cartDim').classList.remove('open'); if(window.cgLockScroll)cgLockScroll(false); else document.body.style.overflow=''; }
+function openCart(){ renderCart(); var _cp=document.getElementById('cartP'), _was=_cp.classList.contains('open'); _cp.inert=false; document.getElementById('cartP').classList.add('open'); if(window.cgFocus&&!_was)cgFocus.open(_cp); document.getElementById('cartDim').classList.add('open'); if(window.cgLockScroll)cgLockScroll(true); else document.body.style.overflow='hidden'; }
+/* 처음에는 두 서랍이 닫혀 있으므로 안쪽을 키보드 순서에서 뺍니다 */
+(function(){ var d=document.getElementById('drawer'), c=document.getElementById('cartP'); if(d&&!d.classList.contains('open')) d.inert=true; if(c&&!c.classList.contains('open')) c.inert=true; })();
+function closeCart(){ var _cp=document.getElementById('cartP'), _was=_cp.classList.contains('open'); _cp.classList.remove('open'); _cp.inert=true; if(window.cgFocus&&_was)cgFocus.close(_cp); document.getElementById('cartDim').classList.remove('open'); if(window.cgLockScroll)cgLockScroll(false); else document.body.style.overflow=''; }
 function addToCart(){
   if (!window._curCard) return;
   const card = window._curCard;
@@ -12885,7 +12889,8 @@ td.c-th.no::after{ content:'—'; color:#d6d6dc; font-size:13px }
 
     var dots = document.createElement('div');
     dots.className = 'cgb-dots';
-    dots.setAttribute('role', 'tablist');
+    dots.setAttribute('role', 'group');
+    dots.setAttribute('aria-label', '배너 선택');
     hero.appendChild(dots);
 
     var cur = 0, timer = null;
