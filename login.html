@@ -91,7 +91,7 @@ h1 { font-family:'Poppins',sans-serif; font-weight:600; font-weight:400; font-si
 @keyframes rip { 60%{opacity:.5} 100%{transform:translate(-50%,-50%) scale(4.2); opacity:0} }
 
 .sso{margin-top:18px;padding-top:16px;border-top:1px solid rgba(0,0,0,.09)}
-.sso-t{font-size:11px;letter-spacing:1.5px;color:#797979;text-align:center;margin-bottom:12px}
+.sso-t{font-size:11px;letter-spacing:1.5px;color:var(--gray);text-align:center;margin-bottom:12px}
 .sso-b{display:flex;flex-direction:column;gap:9px}
 .sso-b button{display:flex;align-items:center;justify-content:center;gap:9px;height:50px;border-radius:14px;
   font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid rgba(0,0,0,.09);width:100%}
@@ -103,7 +103,7 @@ h1 { font-family:'Poppins',sans-serif; font-weight:600; font-weight:400; font-si
 .sso-n{background:#02873D;color:#fff;border-color:transparent!important}
 .sso-b button svg{margin-right:2px}
 .sso-msg.bad{color:var(--main);font-weight:600}
-.sso-msg{font-size:11.5px;color:#797979;margin-top:10px;line-height:1.7;text-align:center}
+.sso-msg{font-size:11.5px;color:var(--gray);margin-top:10px;line-height:1.7;text-align:center}
 
   .links a{min-height:38px;display:inline-flex;align-items:center;
     text-underline-offset:3px;text-decoration:underline}
@@ -122,7 +122,7 @@ h1 { font-family:'Poppins',sans-serif; font-weight:600; font-weight:400; font-si
     background:linear-gradient(135deg,#E95073,#D82558);
     box-shadow:0 10px 24px rgba(216,37,88,.3)}
   .li-msg{font-size:12.5px;color:#D82558;margin-top:10px;min-height:17px;line-height:1.75}
-  .or{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:#a5a5ad;font-size:12px}
+  .or{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:var(--gray);font-size:12px}
   .or::before,.or::after{content:"";flex:1;height:1px;background:rgba(0,0,0,.09)}
 
   /* 모바일 — 긴 글자가 화면을 밀어내지 않도록 */
@@ -236,7 +236,7 @@ h1 { font-family:'Poppins',sans-serif; font-weight:600; font-weight:400; font-si
   font-size:19px;font-weight:800;letter-spacing:-.03em;margin:0;
 }
 .already .who{
-  font-size:13.5px;color:#797979;margin-top:7px;word-break:break-all;
+  font-size:13.5px;color:var(--gray);margin-top:7px;word-break:break-all;
 }
 .already .who b{ color:#D82558;font-weight:700 }
 .already .acts{
@@ -273,8 +273,8 @@ h1 { font-family:'Poppins',sans-serif; font-weight:600; font-weight:400; font-si
   padding:0 !important; margin:0 !important; border-radius:5px !important;
   flex:none; accent-color:#D82558; cursor:pointer; font-size:inherit !important;
 }
-.li-keep em{font-style:normal;color:#797979;font-size:12px}
-.li-hint{margin:-4px 0 12px 28px;font-size:11.5px;color:#9a9aa2;line-height:1.6}
+.li-keep em{font-style:normal;color:var(--gray);font-size:12px}
+.li-hint{margin:-4px 0 12px 28px;font-size:11.5px;color:var(--gray);line-height:1.6}
 
 /* 유도 로그인 카드 */
 .li-guide{margin-top:12px;padding:15px 16px;border-radius:16px;text-align:left;
@@ -290,7 +290,7 @@ h1 { font-family:'Poppins',sans-serif; font-weight:600; font-weight:400; font-si
 .li-guide .lg-b button.on{background:linear-gradient(135deg,#E95073,#D82558);
   color:#fff;border-color:transparent}
 .li-forgot{display:block;width:100%;margin-top:10px;padding:8px 0;background:none;border:0;
-  font-family:inherit;font-size:12.5px;color:#797979;text-decoration:underline;cursor:pointer}
+  font-family:inherit;font-size:12.5px;color:var(--gray);text-decoration:underline;cursor:pointer}
 </style>
 <link rel="stylesheet" href="assets/glass.css">
 <link rel="stylesheet" href="assets/ui.css">
@@ -363,7 +363,7 @@ h1 { font-family:'Poppins',sans-serif; font-weight:600; font-weight:400; font-si
     <div id="resetBox" style="display:none;margin-top:14px;padding:16px;border-radius:16px;
       background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85)">
       <div id="rsTitle" style="font-size:13px;font-weight:700;margin-bottom:6px"></div>
-      <div id="rsDesc" style="font-size:12px;color:#797979;line-height:1.7;margin-bottom:10px"></div>
+      <div id="rsDesc" style="font-size:12px;color:var(--gray);line-height:1.7;margin-bottom:10px"></div>
       <div id="rsForm">
         <label class="sr-only" for="rsEmail">비밀번호를 재설정할 이메일</label>
         <input id="rsEmail" name="reset_email" type="email" placeholder="비밀번호를 재설정할 이메일"
@@ -373,7 +373,7 @@ h1 { font-family:'Poppins',sans-serif; font-weight:600; font-weight:400; font-si
           font-family:inherit;font-size:13px;font-weight:700;color:#fff;cursor:pointer;
           background:linear-gradient(135deg,#E95073,#D82558)">재설정 메일 받기</button>
       </div>
-      <div id="rsMsg" role="status" aria-live="polite" style="font-size:12.5px;color:#797979;margin-top:9px;line-height:1.8;min-height:16px"></div>
+      <div id="rsMsg" role="status" aria-live="polite" style="font-size:12.5px;color:var(--gray);margin-top:9px;line-height:1.8;min-height:16px"></div>
     </div>
     <a class="btn ghost" href="join.html" target="_blank" rel="noopener">JOIN US — 가입하고 2,000원 쿠폰 받기</a>
 
@@ -631,7 +631,7 @@ function doLogin(){
   var pw=document.getElementById('liPw').value;
   var m=document.getElementById('liMsg');
   if(!em||!pw){ m.textContent='이메일과 비밀번호를 입력해 주세요.'; return; }
-  m.style.color='#797979'; m.textContent='로그인 중…';
+  m.style.color='var(--gray)'; m.textContent='로그인 중…';
   var base=(typeof SB_URL!=='undefined')?SB_URL:SB;
   var key=(typeof SB_KEY!=='undefined')?SB_KEY:KEY;
   fetch(base+'/auth/v1/token?grant_type=password',{method:'POST',
@@ -814,7 +814,7 @@ window.cgI18nExtra = Object.assign(window.cgI18nExtra || {}, {
   /* 로그인 링크를 메일로 보냅니다. 비밀번호가 필요 없습니다. */
   function sendLink(email) {
     var m = el('liMsg');
-    m.style.color = '#797979';
+    m.style.color = 'var(--gray)';
     m.textContent = '로그인 링크를 보내는 중…';
     fetch(SB2 + '/auth/v1/otp', {
       method: 'POST',
