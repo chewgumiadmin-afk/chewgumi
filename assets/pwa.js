@@ -47,6 +47,8 @@
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
+    /* 장바구니·주문서에서는 띠를 띄우지 않습니다 — 「주문서 작성하기」 단추와 결제 금액을 덮습니다 */
+    if (/\/(cart|checkout)(\.html)?$/.test(location.pathname)) return;
     if (!hidden() && !window.matchMedia('(display-mode: standalone)').matches) {
       setTimeout(bar, 2600);
     }

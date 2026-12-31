@@ -440,6 +440,17 @@ render();
 }
 </style>
 <script src="assets/lite.js" defer></script>
+<style>
+/* 휴대폰 — 둥근 상담 단추(카카오톡 · 챗봇)를 화면에 떠 있게 두지 않고 쪽 맨 아래 여백에 둡니다.
+   떠 있으면 스크롤하는 동안 「주문서 작성하기」·결제 금액·주소 찾기 단추를 일부 덮습니다. 누르는 면적은 44px 유지 */
+@media(max-width:640px){
+  body{position:relative;padding-bottom:132px}
+  .kko-fab,body .cgbot-fab{position:absolute;width:44px;height:44px;right:12px}
+  .kko-fab{bottom:68px}
+  body .cgbot-fab{bottom:14px}
+  .kko-fab svg{width:20px;height:20px}
+}
+</style>
 <script src="assets/pwa.js" defer></script>
 
 <style>
