@@ -15,8 +15,12 @@
   function hidden() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
   function hide() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
 
+  /* 한 번에 하나만 — 「재입고 · 쿠폰 소식」 알림 띠가 떠 있으면 그것이 닫힌 뒤에 띄웁니다 (2027-01-02) */
+  var waited = 0;
   function bar() {
     if (document.getElementById('cgPwa')) return;
+    var pb = document.getElementById('cgPushBar');
+    if (pb && pb.classList.contains('on') && waited++ < 40) { setTimeout(bar, 3000); return; }
     var d = document.createElement('div');
     d.id = 'cgPwa';
     d.className = 'cg-pwa';

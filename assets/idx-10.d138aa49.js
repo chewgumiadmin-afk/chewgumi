@@ -1043,8 +1043,12 @@ try{
 (function(){
   var SHOWN = 'cg_push_asked';
 
+  var waited = 0;
   function make(){
     if (document.getElementById('cgPushBar')) return;
+    /* 한 번에 하나만 — 「홈 화면에 추가」 띠가 떠 있으면 그것이 닫힌 뒤에 띄웁니다 (2027-01-02) */
+    var pw = document.getElementById('cgPwa');
+    if (pw && pw.classList.contains('on')) { if (waited++ < 40) setTimeout(make, 3000); return; }
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
 
     /* 이미 켰거나 거절했으면 안 띄웁니다 */

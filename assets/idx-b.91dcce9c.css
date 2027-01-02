@@ -8297,3 +8297,11 @@ td.c-th.no::after{ content:'—'; color:#d6d6dc; font-size:13px }
                         → #555     on #fbebf0 = 6.47 (통과)
    바탕(옅은 분홍)과 글자 크기 12px 는 첫 묶음이 정한 바닥값과 같습니다. */
 .rev-card .tag{ font-size:12px !important; color:#555 !important }
+
+/* 휴대폰: 알림 띠는 아래 메뉴(.m-nav) 위에 — 메뉴를 덮지 않게 · 상담 버튼도 띠 위로 · Tab 초점이 떠 있는 단추 밑에 숨지 않게 (2027-01-02) */
+@media(max-width:900px){
+  .cg-push-bar{ bottom:calc(84px + env(safe-area-inset-bottom)) }
+  body:has(.cg-push-bar.on) .cgbot-fab{ bottom:calc(166px + env(safe-area-inset-bottom)) !important }
+  body:has(.cg-push-bar.on) .kko-fab{ bottom:calc(228px + env(safe-area-inset-bottom)) !important }
+  html{ scroll-padding-bottom:calc(170px + env(safe-area-inset-bottom)) }
+}
