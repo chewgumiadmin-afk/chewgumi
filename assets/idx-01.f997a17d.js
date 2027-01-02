@@ -868,7 +868,7 @@ function cartImg(it){
   /* 못 찾으면 라인별 기본 이미지 */
   if (/트래블|travel/i.test(nm)) return 'assets/prod/travel.webp';
   if (/듀잇|dew/i.test(nm))     return 'assets/prod/dew-lemon.webp';
-  if (/트리플|triple|드림|스파크|리셋/i.test(nm)) return 'assets/banner-new-product.jpg';
+  if (/트리플|triple|드림|스파크|리셋/i.test(nm)) return 'assets/banner-new-product-960.webp';
   return 'assets/icon-192.png';
 }
 function renderCart(){
